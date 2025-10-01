@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIEM - Panel de Administración</title>
+     <link rel="stylesheet" href="index.css">
+    
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">DIEM</div>
+        </div>
+        <div class="nav-item active" onclick="showSection('dashboard')">
+            <div class="nav-icon">📊</div>
+            <div class="nav-text">Dashboard</div>
+        </div>
+        <div class="nav-item" onclick="showSection('productos')">
+            <div class="nav-icon">🍯</div>
+            <div class="nav-text">Productos</div>
+        </div>
+        <div class="nav-item" onclick="showSection('clientes')">
+            <div class="nav-icon">👥</div>
+            <div class="nav-text">Clientes</div>
+        </div>
+        <div class="nav-item" onclick="showSection('proveedores')">
+            <div class="nav-icon">🏭</div>
+            <div class="nav-text">Proveedores</div>
+        </div>
+        <div class="nav-item" onclick="showSection('pedidos')">
+            <div class="nav-icon">📦</div>
+            <div class="nav-text">Pedidos</div>
+        </div>
+        <div class="nav-item" onclick="showSection('ventas')">
+            <div class="nav-icon">💰</div>
+            <div class="nav-text">Ventas</div>
+        </div>
+        <div class="nav-item" onclick="showSection('inventario')">
+            <div class="nav-icon">📋</div>
+            <div class="nav-text">Inventario</div>
+        </div>
+        <div class="nav-item" onclick="showSection('recetas')">
+            <div class="nav-icon">📝</div>
+            <div class="nav-text">Recetas</div>
+        </div>
+
+    </div>
+
+    <!-- Floating Admin Button -->
+    <div class="floating-admin-btn" id="floatingAdminBtn" onclick="abrirArchivoHTML()">
+        <div class="admin-icon">⚙️</div>
+        <div class="admin-text">Administración</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h1 class="section-title">Dashboard - DIEM</h1>
+            </div>
+            <div class="dashboard-cards">
+                <div class="dashboard-card">
+                    <div class="card-title">Total Productos</div>
+                    <div class="card-value" id="totalProductos">0</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-title">Total Clientes</div>
+                    <div class="card-value" id="totalClientes">0</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-title">Pedidos Activos</div>
+                    <div class="card-value" id="totalPedidos">0</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-title">Ventas del Mes</div>
+                    <div class="card-value" id="totalVentas">$0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Productos Section -->
+        <div id="productos" class="content-section">
+            <div class="section-header">
+                <h1 class="section-title">Gestión de Productos</h1>
+            </div>
+            <div class="controls">
+                <input type="text" class="search-box" id="searchProductos" placeholder="Buscar productos...">
+                <button class="btn btn-primary" onclick="openModal('modalProducto')">
+                    ➕ Agregar Producto
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaProductos">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Clientes Section -->
+        <div id="clientes" class="content-section">
+            <div class="section-header">
+                <h1 class="section-title">Gestión de Clientes</h1>
+            </div>
+            <div class="controls">
+                <input type="text" class="search-box" id="searchClientes" placeholder="Buscar clientes...">
+                <button class="btn btn-primary" onclick="openModal('modalCliente')">
+                    ➕ Agregar Cliente
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Dirección</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaClientes">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Proveedores Section -->
+        <div id="proveedores" class="content-section">
+            <div class="section-header">
+                <h1 class="section-title">Gestión de Proveedores</h1>
+            </div>
+            <div class="controls">
+                <input type="text" class="search-box" id="searchProveedores" placeholder="Buscar proveedores...">
+                <button class="btn btn-primary" onclick="openModal('modalProveedor')">
+                    ➕ Agregar Proveedor
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Dirección</th>
+                            <th>Producto</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaProveedores">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pedidos Section -->
+        <div id="pedidos" class="content-section">
+            <div class="section-header">
+                <h1 class="section-title">Gestión de Pedidos</h1>
+            </div>
+            <div class="controls">
+                <input type="text" class="search-box" id="searchPedidos" placeholder="Buscar pedidos...">
+                <button class="btn btn-primary" onclick="openModal('modalPedido')">
+                    ➕ Agregar Pedido
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPedidos">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Ventas Section -->
+        <div id="ventas" class="content-section">
+            <div class="section-header">
+                <h1 class="section-title">Registro de Ventas</h1>
+            </div>
+            <div class="controls">
+                <input type="text" class="search-box" id="searchVentas" placeholder="Buscar ventas...">
+                <button class="btn btn-primary" onclick="openModal('modalVenta')">
+                    ➕ Registrar Venta
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                            <th>Dirección</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaVentas">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Inventario Section -->
+        <div id="inventario" class="content-section">
+            <div class="section-header">
+                <h1 class="section-title">Control de Inventario</h1>
+            </div>
+            <div class="controls">
+                <input type="text" class="search-box" id="searchInventario" placeholder="Buscar en inventario...">
+                <button class="btn btn-primary" onclick="openModal('modalInventario')">
+                    ➕ Agregar al Inventario
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Producto</th>
+                            <th>Stock Actual</th>
+                            <th>Stock Mínimo</th>
+                            <th>Última Actualización</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaInventario">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Recetas Section -->
+        <div id="recetas" class="content-section">
+            <div class="section-header">
+                <h1 class="section-title">Recetas de Mermeladas</h1>
+            </div>
+            <div class="controls">
+                <input type="text" class="search-box" id="searchRecetas" placeholder="Buscar recetas...">
+                <button class="btn btn-primary" onclick="openModal('modalReceta')">
+                    ➕ Agregar Receta
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Ingredientes</th>
+                            <th>Tiempo</th>
+                            <th>Rendimiento</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaRecetas">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- Modals -->
+    <!-- Modal Producto -->
+    <div id="modalProducto" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Agregar/Editar Producto</h2>
+                <span class="close" onclick="closeModal('modalProducto')">&times;</span>
+            </div>
+            <form id="formProducto">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Nombre del Producto</label>
+                        <input type="text" class="form-input" id="nombreProducto" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Categoría</label>
+                        <input type="text" class="form-input" id="categoriaProducto" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Precio</label>
+                        <input type="number" class="form-input" id="precioProducto" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Stock</label>
+                        <input type="number" class="form-input" id="stockProducto" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Guardar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Cliente -->
+    <div id="modalCliente" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Agregar/Editar Cliente</h2>
+                <span class="close" onclick="closeModal('modalCliente')">&times;</span>
+            </div>
+            <form id="formCliente">
+                <div class="form-group">
+                    <label class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-input" id="nombreCliente" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="emailCliente" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Teléfono</label>
+                        <input type="tel" class="form-input" id="telefonoCliente" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Dirección</label>
+                    <input type="text" class="form-input" id="direccionCliente" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Guardar Cliente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Proveedor -->
+    <div id="modalProveedor" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Agregar/Editar Proveedor</h2>
+                <span class="close" onclick="closeModal('modalProveedor')">&times;</span>
+            </div>
+            <form id="formProveedor">
+                <div class="form-group">
+                    <label class="form-label">Nombre de la Empresa</label>
+                    <input type="text" class="form-input" id="nombreProveedor" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="emailProveedor" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Teléfono</label>
+                        <input type="tel" class="form-input" id="telefonoProveedor" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Dirección</label>
+                        <input type="text" class="form-input" id="direccionProveedor" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Producto que Suministra</label>
+                        <input type="text" class="form-input" id="productoProveedor" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Guardar Proveedor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Pedido -->
+    <div id="modalPedido" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Agregar/Editar Pedido</h2>
+                <span class="close" onclick="closeModal('modalPedido')">&times;</span>
+            </div>
+            <form id="formPedido">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Cliente</label>
+                        <select class="form-input" id="clientePedido" required>
+                            <option value="">Seleccionar cliente...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Producto</label>
+                        <select class="form-input" id="productoPedido" required>
+                            <option value="">Seleccionar producto...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Cantidad</label>
+                        <input type="number" class="form-input" id="cantidadPedido" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Estado</label>
+                        <select class="form-input" id="estadoPedido" required>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="En Proceso">En Proceso</option>
+                            <option value="Completado">Completado</option>
+                            <option value="Cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Guardar Pedido</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Venta -->
+    <div id="modalVenta" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Registrar Venta</h2>
+                <span class="close" onclick="closeModal('modalVenta')">&times;</span>
+            </div>
+            <form id="formVenta">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Pedido</label>
+                        <select class="form-input" id="pedidoVenta" required>
+                            <option value="">Seleccionar pedido...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Fecha</label>
+                        <input type="date" class="form-input" id="fechaVenta" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Dirección de Entrega</label>
+                    <input type="text" class="form-input" id="direccionVenta" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Registrar Venta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Inventario -->
+    <div id="modalInventario" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Gestionar Inventario</h2>
+                <span class="close" onclick="closeModal('modalInventario')">&times;</span>
+            </div>
+            <form id="formInventario">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Producto</label>
+                        <select class="form-input" id="productoInventario" required>
+                            <option value="">Seleccionar producto...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Stock Actual</label>
+                        <input type="number" class="form-input" id="stockInventario" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Stock Mínimo</label>
+                    <input type="number" class="form-input" id="stockMinimoInventario" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Actualizar Inventario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Receta -->
+    <div id="modalReceta" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Agregar/Editar Receta</h2>
+                <span class="close" onclick="closeModal('modalReceta')">&times;</span>
+            </div>
+            <form id="formReceta">
+                <div class="form-group">
+                    <label class="form-label">Nombre de la Receta</label>
+                    <input type="text" class="form-input" id="nombreReceta" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ingredientes</label>
+                    <textarea class="form-input" id="ingredientesReceta" rows="4" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Tiempo (minutos)</label>
+                        <input type="number" class="form-input" id="tiempoReceta" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Rendimiento (unidades)</label>
+                        <input type="number" class="form-input" id="rendimientoReceta" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Guardar Receta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+     <script src="index.js"></script>
+
+    </body>
+</html>

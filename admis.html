@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIEM - Administración Financiera</title>
+    <link rel="stylesheet" href="admis.css">
+  
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>💼 DIEM - Administración Financiera</h1>
+            <p>Sistema completo de gestión financiera y presupuestaria</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="showTab('ingresos-egresos')">
+                💰 Ingresos y Egresos
+            </button>
+            <button class="tab-btn" onclick="showTab('resumen-mensual')">
+                📊 Resumen Mensual
+            </button>
+            <button class="tab-btn" onclick="showTab('presupuesto')">
+                📋 Presupuesto
+            </button>
+        </div>
+
+        <!-- Ingresos y Egresos Tab -->
+        <div id="ingresos-egresos" class="tab-content active">
+            <div class="section-header">
+                <h2 class="section-title">Ingresos y Egresos</h2>
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchMovimientos" placeholder="Buscar movimientos...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('movimientoFinancieroModal')">➕ Nuevo Movimiento</button>
+            </div>
+
+            <!-- Resumen rápido -->
+            <div class="financial-summary">
+                <div class="summary-card positive">
+                    <div class="stat-number" id="totalIngresos">$1,250.00</div>
+                    <div class="stat-label">Total Ingresos</div>
+                </div>
+                <div class="summary-card negative">
+                    <div class="stat-number" id="totalEgresos">$850.00</div>
+                    <div class="stat-label">Total Egresos</div>
+                </div>
+                <div class="summary-card neutral">
+                    <div class="stat-number" id="saldoActual">$400.00</div>
+                    <div class="stat-label">Saldo Actual</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="table" id="movimientosTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Fecha</th>
+                            <th>Descripción</th>
+                            <th>Ingreso</th>
+                            <th>Egreso</th>
+                            <th>Forma de Pago</th>
+                            <th>Monto</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movimientosFinancierosTable">
+                        <tr>
+                            <td class="row-number">1</td>
+                            <td class="editable-cell" contenteditable="true">2024-01-15</td>
+                            <td class="editable-cell" contenteditable="true">Venta de productos - Ana García</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #22c55e;">$25.50</td>
+                            <td class="editable-cell" contenteditable="true">-</td>
+                            <td class="editable-cell" contenteditable="true">Transferencia</td>
+                            <td class="editable-cell" contenteditable="true"><strong>$25.50</strong></td>
+                            <td><button class="delete-row-btn" onclick="deleteRow(this)">🗑️</button></td>
+                        </tr>
+                        <tr>
+                            <td class="row-number">2</td>
+                            <td class="editable-cell" contenteditable="true">2024-01-10</td>
+                            <td class="editable-cell" contenteditable="true">Compra de fresas frescas</td>
+                            <td class="editable-cell" contenteditable="true">-</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #ef4444;">$175.00</td>
+                            <td class="editable-cell" contenteditable="true">Transferencia</td>
+                            <td class="editable-cell" contenteditable="true"><strong>$175.00</strong></td>
+                            <td><button class="delete-row-btn" onclick="deleteRow(this)">🗑️</button></td>
+                        </tr>
+                        <tr>
+                            <td class="row-number">3</td>
+                            <td class="editable-cell" contenteditable="true">2024-01-08</td>
+                            <td class="editable-cell" contenteditable="true">Venta de productos - Carlos López</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #22c55e;">$42.00</td>
+                            <td class="editable-cell" contenteditable="true">-</td>
+                            <td class="editable-cell" contenteditable="true">Efectivo</td>
+                            <td class="editable-cell" contenteditable="true"><strong>$42.00</strong></td>
+                            <td><button class="delete-row-btn" onclick="deleteRow(this)">🗑️</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="add-row-btn" onclick="addRowMovimientos()">➕ Agregar Nueva Fila</button>
+            </div>
+        </div>
+
+        <!-- Resumen Mensual Tab -->
+        <div id="resumen-mensual" class="tab-content">
+            <div class="section-header">
+                <h2 class="section-title">Resumen Mensual</h2>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <select class="form-input" id="mesSelector" style="width: auto; min-width: 150px;">
+                        <option value="2024-01">Enero 2024</option>
+                        <option value="2024-02">Febrero 2024</option>
+                        <option value="2024-03">Marzo 2024</option>
+                        <option value="2024-04">Abril 2024</option>
+                        <option value="2024-05">Mayo 2024</option>
+                        <option value="2024-06">Junio 2024</option>
+                    </select>
+                    <button class="btn btn-secondary">📊 Generar Reporte</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="table" id="resumenTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Mes</th>
+                            <th>Ingresos Totales</th>
+                            <th>Egresos Totales</th>
+                            <th>Saldo</th>
+                            <th>Transacciones</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resumenMensualTable">
+                        <tr>
+                            <td class="row-number">1</td>
+                            <td class="editable-cell" contenteditable="true"><strong>Enero 2024</strong></td>
+                            <td class="editable-cell" contenteditable="true" style="color: #22c55e; font-weight: 600;">$1,250.00</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #ef4444; font-weight: 600;">$850.00</td>
+                            <td class="editable-cell" contenteditable="true"><strong style="color: #22c55e;">+$400.00</strong></td>
+                            <td class="editable-cell" contenteditable="true">24 movimientos</td>
+                            <td><button class="delete-row-btn" onclick="deleteRow(this)">🗑️</button></td>
+                        </tr>
+                        <tr>
+                            <td class="row-number">2</td>
+                            <td class="editable-cell" contenteditable="true"><strong>Diciembre 2023</strong></td>
+                            <td class="editable-cell" contenteditable="true" style="color: #22c55e; font-weight: 600;">$980.00</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #ef4444; font-weight: 600;">$1,200.00</td>
+                            <td class="editable-cell" contenteditable="true"><strong style="color: #ef4444;">-$220.00</strong></td>
+                            <td class="editable-cell" contenteditable="true">18 movimientos</td>
+                            <td><button class="delete-row-btn" onclick="deleteRow(this)">🗑️</button></td>
+                        </tr>
+                        <tr>
+                            <td class="row-number">3</td>
+                            <td class="editable-cell" contenteditable="true"><strong>Noviembre 2023</strong></td>
+                            <td class="editable-cell" contenteditable="true" style="color: #22c55e; font-weight: 600;">$1,150.00</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #ef4444; font-weight: 600;">$950.00</td>
+                            <td class="editable-cell" contenteditable="true"><strong style="color: #22c55e;">+$200.00</strong></td>
+                            <td class="editable-cell" contenteditable="true">21 movimientos</td>
+                            <td><button class="delete-row-btn" onclick="deleteRow(this)">🗑️</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="add-row-btn" onclick="addRowResumen()">➕ Agregar Nueva Fila</button>
+            </div>
+        </div>
+
+        <!-- Presupuesto Tab -->
+        <div id="presupuesto" class="tab-content">
+            <div class="section-header">
+                <h2 class="section-title">Gestión de Presupuesto</h2>
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchPresupuesto" placeholder="Buscar categorías...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('presupuestoModal')">➕ Nueva Categoría</button>
+            </div>
+
+            <div class="table-container">
+                <table class="table" id="presupuestoTableMain">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Categoría</th>
+                            <th>Presupuesto Asignado</th>
+                            <th>Gasto Real</th>
+                            <th>Saldo</th>
+                            <th>% Utilizado</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="presupuestoTable">
+                        <tr>
+                            <td class="row-number">1</td>
+                            <td class="editable-cell" contenteditable="true"><strong>Materia Prima</strong></td>
+                            <td class="editable-cell" contenteditable="true">$1,000.00</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #ef4444;">$415.00</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #22c55e;"><strong>$585.00</strong></td>
+                            <td class="editable-cell" contenteditable="true">41.5%</td>
+                            <td class="editable-cell" contenteditable="true"><span class="badge badge-success">En Presupuesto</span></td>
+                            <td><button class="delete-row-btn" onclick="deleteRow(this)">🗑️</button></td>
+                        </tr>
+                        <tr>
+                            <td class="row-number">2</td>
+                            <td class="editable-cell" contenteditable="true"><strong>Marketing</strong></td>
+                            <td class="editable-cell" contenteditable="true">$300.00</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #ef4444;">$0.00</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #22c55e;"><strong>$300.00</strong></td>
+                            <td class="editable-cell" contenteditable="true">0.0%</td>
+                            <td class="editable-cell" contenteditable="true"><span class="badge badge-success">Sin Uso</span></td>
+                            <td><button class="delete-row-btn" onclick="deleteRow(this)">🗑️</button></td>
+                        </tr>
+                        <tr>
+                            <td class="row-number">3</td>
+                            <td class="editable-cell" contenteditable="true"><strong>Transporte</strong></td>
+                            <td class="editable-cell" contenteditable="true">$200.00</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #ef4444;">$180.00</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #fbbf24;"><strong>$20.00</strong></td>
+                            <td class="editable-cell" contenteditable="true">90.0%</td>
+                            <td class="editable-cell" contenteditable="true"><span class="badge badge-warning">Cerca del Límite</span></td>
+                            <td><button class="delete-row-btn" onclick="deleteRow(this)">🗑️</button></td>
+                        </tr>
+                        <tr>
+                            <td class="row-number">4</td>
+                            <td class="editable-cell" contenteditable="true"><strong>Equipamiento</strong></td>
+                            <td class="editable-cell" contenteditable="true">$500.00</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #ef4444;">$520.00</td>
+                            <td class="editable-cell" contenteditable="true" style="color: #ef4444;"><strong>-$20.00</strong></td>
+                            <td class="editable-cell" contenteditable="true">104.0%</td>
+                            <td class="editable-cell" contenteditable="true"><span class="badge badge-danger">Excedido</span></td>
+                            <td><button class="delete-row-btn" onclick="deleteRow(this)">🗑️</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="add-row-btn" onclick="addRowPresupuesto()">➕ Agregar Nueva Fila</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Movimiento Financiero -->
+    <div id="movimientoFinancieroModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nuevo Movimiento Financiero</h3>
+                <span class="close" onclick="closeModal('movimientoFinancieroModal')">&times;</span>
+            </div>
+            <form id="movimientoFinancieroForm">
+                <div class="form-group">
+                    <label class="form-label">Fecha</label>
+                    <input type="date" class="form-input" id="movimientoFecha" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Descripción</label>
+                    <input type="text" class="form-input" id="movimientoDescripcion" placeholder="Ej: Venta de productos, Compra de materiales" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tipo de Movimiento</label>
+                    <select class="form-input" id="movimientoTipo" required>
+                        <option value="">Seleccionar tipo...</option>
+                        <option value="Ingreso">Ingreso</option>
+                        <option value="Egreso">Egreso</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Monto ($)</label>
+                    <input type="number" class="form-input" id="movimientoMonto" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Forma de Pago</label>
+                    <select class="form-input" id="movimientoFormaPago" required>
+                        <option value="">Seleccionar forma de pago...</option>
+                        <option value="Efectivo">Efectivo</option>
+                        <option value="Transferencia">Transferencia Bancaria</option>
+                        <option value="Tarjeta Débito">Tarjeta de Débito</option>
+                        <option value="Tarjeta Crédito">Tarjeta de Crédito</option>
+                        <option value="Cheque">Cheque</option>
+                        <option value="PayPal">PayPal</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('movimientoFinancieroModal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Movimiento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Presupuesto -->
+    <div id="presupuestoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nueva Categoría de Presupuesto</h3>
+                <span class="close" onclick="closeModal('presupuestoModal')">&times;</span>
+            </div>
+            <form id="presupuestoForm">
+                <div class="form-group">
+                    <label class="form-label">Categoría</label>
+                    <input type="text" class="form-input" id="presupuestoCategoria" placeholder="Ej: Marketing, Materia Prima" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Presupuesto Asignado ($)</label>
+                    <input type="number" class="form-input" id="presupuestoAsignado" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Período</label>
+                    <select class="form-input" id="presupuestoPeriodo" required>
+                        <option value="">Seleccionar período...</option>
+                        <option value="Mensual">Mensual</option>
+                        <option value="Trimestral">Trimestral</option>
+                        <option value="Semestral">Semestral</option>
+                        <option value="Anual">Anual</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('presupuestoModal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Categoría</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="admis.js"></script>
+</body>
+
+</html>
